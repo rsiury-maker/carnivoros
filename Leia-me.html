@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leia-me · Los Carnívoros Controle Financeiro</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--line:#e1e5ee;--text:#1d2333;--muted:#667089;--accent:#1f8fb5;--rec:#257de0;--des:#f47230;--warn:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:32px 22px 80px}
+header{background:#262a40;color:#eef0f7;padding:28px 22px}
+header .in{max-width:900px;margin:0 auto}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;color:#a3a9c2}
+h2{font-size:20px;margin:40px 0 10px;padding-top:6px;border-top:2px solid var(--line)}
+h3{font-size:16px;margin:22px 0 6px}
+.card{background:var(--card);border-radius:12px;padding:16px 20px;box-shadow:0 1px 6px rgba(20,30,60,.08);margin:14px 0}
+.toc ol{margin:6px 0;padding-left:22px;columns:2;column-gap:30px}
+.toc a{color:var(--accent);text-decoration:none}
+.btn{display:inline-block;background:#eef2f7;border:1px solid var(--line);border-radius:6px;padding:0 7px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.btn.pri{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tip{border-left:4px solid var(--accent);background:#eaf5fa;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.warn{border-left:4px solid var(--warn);background:#fbf3e4;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+ol.steps li,ul li{margin:4px 0}
+.tag{font-size:12px;padding:1px 6px;border-radius:5px;background:#eef2f7;color:var(--muted);border:1px solid var(--line)}
+.k{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;font-size:12.5px;background:#fff;font-family:Consolas,monospace}
+.rec{color:var(--rec);font-weight:600}.des{color:var(--des);font-weight:600}
+.muted{color:var(--muted)}
+@media print{header{background:none;color:#000;border-bottom:2px solid #000}header p{color:#444}.card{box-shadow:none;border:1px solid var(--line)}h2{break-after:avoid}.toc{display:none}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Leia-me · Los Carnívoros</h1><p>Manual do controle financeiro da rotisserie · tablet e computador · versão de 02/12/2026</p></div></header>
+<div class="wrap">
+
+<div class="card toc"><b>Conteúdo</b><ol>
+<li><a href="#comecar">Primeiros passos</a></li>
+<li><a href="#salvar">Onde os dados ficam salvos</a></li>
+<li><a href="#rotina">Rotina sugerida</a></li>
+<li><a href="#conceitos">Conceitos importantes</a></li>
+<li><a href="#dash">Dashboard</a></li>
+<li><a href="#lanc">Lançamentos</a></li>
+<li><a href="#botoes">Botões de lançamento</a></li>
+<li><a href="#fluxo">Fluxo</a></li>
+<li><a href="#pat">Patrimônio e Projetos</a></li>
+<li><a href="#cfg">Configurações e Registros</a></li>
+<li><a href="#faq">Dúvidas frequentes</a></li>
+</ol></div>
+
+<h2 id="comecar">1. Primeiros passos</h2>
+<h3>No tablet (Android)</h3>
+<ol class="steps">
+<li>Abra o endereço do controle no <b>Chrome</b> do tablet (o link que o Iury mandar).</li>
+<li>No menu do Chrome (⋮), toque em <b>Adicionar à tela inicial</b> / <b>Instalar app</b>. Aparece o ícone do leão: abra sempre por ele. Depois de aberto uma vez, funciona <b>sem internet</b>.</li>
+<li>Na primeira vez a tela vem vazia: peça ao Iury o arquivo de backup (.json) e use <span class="btn">Backup</span> › <span class="btn">Juntar com outro aparelho…</span> para trazer os dados.</li>
+<li>Pronto. Tudo o que você lança fica guardado no tablet; não existe botão “Salvar”.</li>
+</ol>
+<h3>No computador</h3>
+<ol class="steps">
+<li>Abra sempre pelo <b>Abrir Los Carnivoros.bat</b> (pasta FBI\Carnivoros). Ele liga um servidor local (janela minimizada) que grava tudo em <b>Carnivoros\Dados</b>, com cópia diária em <b>Dados\backup</b>, e abre o controle.</li>
+</ol>
+<div class="tip">A planilha antiga (<i>Controle Financeiro Los Carnívoros.xlsm</i>) fica na pasta só como referência e <b>não é mais atualizada</b>. Lance tudo só no controle novo.</div>
+
+<h2 id="salvar">2. Tablet e computador: como os dados ficam iguais</h2>
+<p>Os dados <b>não vão para a internet</b>: ficam guardados no tablet e no computador, separadamente. Para os dois ficarem iguais, vocês trocam o arquivo de backup:</p>
+<ol class="steps">
+<li>Quem lançou abre <span class="btn">Backup</span> › <span class="btn pri">Baixar backup (.json)</span> e manda o arquivo pelo WhatsApp para o outro.</li>
+<li>O outro baixa o arquivo e abre <span class="btn">Backup</span> › <span class="btn">Juntar com outro aparelho…</span> › escolhe o arquivo.</li>
+<li>O controle <b>soma</b> os dois lados: lançamento novo entra, o alterado fica com a versão mais recente e o apagado num lado é apagado no outro. Nada duplica. Aparece quantos foram novos, atualizados e apagados.</li>
+<li>Se os dois lançaram, mande de volta o backup já juntado, para o primeiro também ficar completo.</li>
+</ol>
+<div class="warn"><b>Faça a troca com frequência</b> (ex.: toda semana ou todo dia de fechamento). Se o tablet for formatado ou os dados do Chrome forem apagados, o que estava só nele se perde: o último backup trocado é a sua cópia de segurança. Não use “Restaurar backup” para sincronizar: ele <b>substitui</b> tudo pelo arquivo; o certo é <b>Juntar</b>.</div>
+<h3>Ver no celular (só consulta)</h3>
+<p>No computador, <span class="btn">📱 Celular</span> › <span class="btn pri">Gerar cópia</span> e mande o arquivo; abre no Chrome do celular, só para ver.</p>
+
+<h2 id="rotina">3. Rotina sugerida</h2>
+<table>
+<tr><th>Quando</th><th>O que fazer</th></tr>
+<tr><td>No dia a dia</td><td>Lance vendas e gastos (<span class="btn pri">+ Lançar</span>). Compra parcelada ou conta fixa → <span class="btn">Parcelado / recorrente</span>.</td></tr>
+<tr><td>Ao pagar uma conta prevista (fornecedor, aluguel, folha…)</td><td>No Dashboard, em <i>Próximos vencimentos</i>, toque em <span class="btn">✓</span>. Ou, em Lançamentos, toque no status <i>◷ Previsto</i> para virar <i>✓ Realizado</i>.</td></tr>
+<tr><td>Ao mover dinheiro entre contas (Stone → Santander, iFood → Santander)</td><td><span class="btn">Transferência</span>.</td></tr>
+<tr><td>Semanal</td><td>Troque o backup entre tablet e computador (item 2). Importe o extrato do banco se quiser (no computador).</td></tr>
+<tr><td>Fim do mês</td><td>Confira em Configurações se o <b>saldo atual</b> de cada conta bate com o banco. Veja Fluxo › Metas × realizado.</td></tr>
+</table>
+
+<h2 id="conceitos">4. Conceitos importantes</h2>
+<h3>Status: Previsto × Realizado</h3>
+<ul>
+<li><b>Previsto</b>: vai acontecer (conta futura, parcela). Entra nos relatórios do mês, mas <b>não mexe no saldo dos bancos</b>.</li>
+<li><b>Realizado</b>: já saiu ou entrou no banco. Só os realizados mudam o <b>saldo das contas</b>.</li>
+<li>Uma data de vencimento em <span style="color:var(--warn);font-weight:700">⚠ laranja</span> é um previsto que já venceu: pague ou dê baixa.</li>
+</ul>
+<h3>Categoria</h3>
+<p>Toda movimentação tem uma <b>categoria › subcategoria</b> (ex.: <i>Alimentação › Supermercado</i>). É a categoria que diz se o lançamento é <span class="rec">receita</span> ou <span class="des">despesa</span>; por isso o valor é sempre digitado <b>positivo</b>. Um lançamento <b>sem categoria não entra em nenhum total nem no saldo</b>, e o Dashboard avisa quando existir algum.</p>
+<h3>Conta × Cartão</h3>
+<ul>
+<li>Gasto feito em <b>conta</b> (débito, Pix, boleto) já sai do saldo quando está como Realizado.</li>
+<li>Gasto no <b>cartão</b> fica como Previsto até a fatura ser paga. Ao usar <span class="btn">Pagar fatura</span>, os itens viram Realizado e <b>um único débito</b> com o total sai da conta escolhida.</li>
+<li>Para saber em que fatura uma compra cai, use a <b>data de vencimento</b> = dia do vencimento da fatura em que ela aparece.</li>
+</ul>
+<h3>Lançamentos de sistema</h3>
+<p><i>Pagamento de Cartão</i>, <i>Envio Transf</i> e <i>Receb Transf</i> são criados pelos botões de fatura e transferência. Eles mexem no saldo das contas, mas <b>não contam como receita nem despesa</b>, para o gasto não ser contado duas vezes (a despesa real já é cada compra do cartão). Não apague essas categorias.</p>
+<h3>Grupos</h3>
+<p><b>Operacional</b> = o dia a dia (moradia, alimentação, salário…). <b>Não operacional</b> = movimentos financeiros (investimentos, financiamentos, empréstimos, resgates, seguros).</p>
+
+<h2 id="dash">5. Dashboard</h2>
+<ul>
+<li><b>Filtros no topo</b>: ano, mês (clique num mês; <span class="k">Ctrl</span>+clique soma vários; “Ano todo” limpa), pessoa e status.</li>
+<li><b>Receita / Despesa / Saldo do período</b>, conforme os filtros.</li>
+<li><b>Saldo nas contas</b>: soma dos bancos hoje (só realizados, sem filtro de data). O <b>Projetado</b> soma o que ainda está previsto até o fim do período escolhido: é quanto deve sobrar se tudo acontecer como previsto.</li>
+<li><b>Distribuição de receitas</b> e <b>Despesas por categoria</b>: o traço vertical <b>┃</b> é a meta do período, e o % mostra quanto da meta já foi usado.</li>
+<li><b>Gastos com cartões</b>: clique num cartão para ver em que categorias ele foi usado.</li>
+<li><b>Evolução</b>: receitas (azul), despesas (laranja) e saldo (linha) mês a mês. Passe o mouse para ver os valores.</li>
+<li><b>Próximos vencimentos</b>: previstos atrasados e dos próximos 15 dias, com botão <span class="btn">✓</span> para dar baixa.</li>
+<li><b>Projetos</b> e <b>Patrimônio</b>: resumo das abas de mesmo nome.</li>
+</ul>
+
+<h2 id="lanc">6. Lançamentos</h2>
+<ul>
+<li><b>Filtros</b>: busca (observação, categoria, banco, valor), ano, mês, pessoa, status, instituição e categoria. “⚠ Sem categoria” mostra o que falta classificar.</li>
+<li><b>Ordenar</b>: clique no título da coluna (clique de novo inverte).</li>
+<li><b>Editar</b>: <span class="btn">✎</span> ou duplo clique na linha. <span class="btn">⧉</span> duplica (bom para gasto repetido). <span class="btn">✕</span> exclui.</li>
+<li><b>Status</b>: clique no selo para alternar Previsto ↔ Realizado.</li>
+<li><b>Categorizar rápido</b>: nas linhas sem categoria aparece uma lista “⚠ Categorizar…” direto na tabela.</li>
+<li><b>Ações em lote</b>: marque as caixinhas à esquerda para marcar Realizado/Previsto, definir categoria, pessoa ou instituição, ou excluir vários de uma vez. A barra também mostra a soma dos selecionados.</li>
+<li>O <b>rodapé</b> soma receitas, despesas e saldo do que está filtrado (sem transferências e faturas).</li>
+<li><span class="btn">Exportar CSV</span> gera um arquivo que abre no Excel com o que está filtrado.</li>
+</ul>
+
+<h2 id="botoes">7. Botões de lançamento</h2>
+<h3><span class="btn pri">+ Lançar</span> (tecla N)</h3>
+<p>Preencha datas, categoria, valor, instituição, pessoa, status e observação. Quando você muda a data da compra, o vencimento acompanha. <span class="btn">Salvar e novo</span> mantém a categoria para lançar o próximo rapidamente; <span class="k">Enter</span> salva e <span class="k">Esc</span> cancela.</p>
+<h3><span class="btn">Parcelado / recorrente</span></h3>
+<ul>
+<li>Informe o valor <b>de cada parcela</b> ou o <b>total</b> (ele divide), o nº de parcelas, quantas já foram pagas e o vencimento da <b>próxima</b>.</li>
+<li>São criados lançamentos <b>Previstos</b>, um por mês, com “Parcela 01/10” na observação. A caixa cinza mostra o resumo antes de confirmar.</li>
+<li>Para <b>conta fixa mensal</b> (aluguel, escola, internet), marque “Despesa/receita fixa mensal” e use o nº de meses que quer projetar (ex.: 12).</li>
+<li>Vencimento dia 31 em mês curto cai no último dia daquele mês.</li>
+</ul>
+<h3><span class="btn">Pagar fatura</span></h3>
+<ol class="steps">
+<li>Escolha o cartão e o mês/ano da fatura (pela data de vencimento dos itens). A lista mostra tudo que cai nessa fatura e o total.</li>
+<li>Escolha a conta de onde sai o dinheiro e a data do pagamento. O rodapé mostra o saldo da conta antes e depois.</li>
+<li><span class="btn pri">Registrar pagamento</span>: os itens viram Realizado, o débito é lançado na conta e o pagamento entra em Registros. Se essa fatura já tiver sido paga, aparece um aviso.</li>
+</ol>
+<div class="tip">Confira se o total bate com a fatura do banco. Se faltar algo, lance o item que falta no cartão antes de pagar.</div>
+<ul>
+<li><b>Fatura e extrato juntos:</b> se você usou <span class="btn">Pagar fatura</span> e depois importa o extrato, a linha “Fatura …” do extrato é reconhecida e ignorada (não duplica o débito). Se importar o extrato primeiro e o valor bater com a fatura em aberto de um cartão cadastrado (ex.: “Fatura PicPay Card”), a importação já paga a fatura sozinha (etiqueta <span class="tag">fatura …</span>): os itens viram Realizado. E se você clicar em Pagar fatura e o pagamento já tiver vindo no extrato, o sistema pergunta se deve usar esse pagamento em vez de lançar outro.</li>
+<li><b>Fatura paga sem os itens lançados</b> (ex.: meses antigos): use a categoria de despesa <i>Cartão de Crédito › Fatura sem itens lançados</i>. Ela conta como despesa. Não use <i>Pagamento de Cartão › Fatura</i> nesse caso, porque essa não conta como despesa.</li>
+</ul>
+<h3><span class="btn">Transferência</span></h3>
+<p>Escolha a conta de saída, a de entrada, o valor e a data. São criados dois lançamentos realizados (saída e entrada). A tela mostra os saldos antes e depois.</p>
+<h3><span class="btn">Importar extrato</span> (OFX ou CSV)</h3>
+<ol class="steps">
+<li>No app ou site do banco, exporte o extrato em <b>CSV</b> ou <b>OFX</b>. No PicPay: Extrato › exportar › CSV.</li>
+<li>Escolha a <b>conta</b> do extrato e a pessoa, e selecione o arquivo. No CSV, o sistema reconhece sozinho as colunas de data, valor e descrição (no PicPay: <i>tipo + origem/destino</i>). Se errar, clique em “Colunas do CSV” para ajustar.</li>
+<li>A prévia abre <b>agrupada por descrição</b>: cada linha junta todas as movimentações iguais (ex.: as 39 da AUTOPASS). A categoria escolhida vale para o grupo inteiro. Use “Lista” para ver ou ajustar uma movimentação específica.</li>
+<li>As categorias já vêm preenchidas quando possível:
+  <ul><li><span class="tag">histórico</span>: o que você já escolheu em importações anteriores (o sistema aprende);</li>
+  <li><span class="tag">sugestão</span>: palavra-chave (supermercado, Uber, Enel, Sabesp, iFood…). <b>Confira</b>;</li>
+  <li><span class="tag">do previsto</span>: mesma descrição de uma conta prevista que recebeu baixa.</li></ul></li>
+<li><b>Baixa automática em previstos</b>: quando o extrato tem um pagamento com o <b>mesmo valor</b> de um lançamento <b>Previsto</b> daquela conta, até 15 dias antes ou depois do vencimento, o previsto vira Realizado (na data real) em vez de criar um lançamento duplicado. Ex.: o pagamento do aluguel dá baixa no aluguel previsto do mês.</li>
+<li>Algumas linhas vêm <b>desmarcadas</b>: as “já importadas” (dá para importar extratos que se sobrepõem sem duplicar) e os Pix <b>pagos com cartão</b>, porque esse dinheiro não saiu da conta: ele entra na fatura do cartão.</li>
+<li>Opcional: informe o <b>saldo real de hoje</b> no app do banco para o sistema acertar o saldo inicial da conta.</li>
+<li><span class="btn pri">Importar</span>. Pode deixar categorias em branco e resolver com calma depois, em <span class="btn">Categorizar</span> (abaixo).</li>
+</ol>
+<h3><span class="btn">Categorizar</span> (em grupos)</h3>
+<p>Fica em Lançamentos, com o número de pendentes ao lado (também abre pelo aviso do Dashboard). Ideal depois de importar um período longo.</p>
+<ul>
+<li>Os lançamentos sem categoria aparecem <b>agrupados pela descrição do extrato</b>, os maiores primeiro (ex.: “Pix recebido · LOS CARNIVOROS — 29×”).</li>
+<li>Em cada grupo indique a <b>categoria</b>, a <b>pessoa</b> e, se quiser, uma <b>anotação</b> do que se trata (ex.: “Venda balcão”). A anotação vai para a observação dos lançamentos e a descrição do banco é mantida. Tudo vale para o grupo inteiro e é salvo na hora; o grupo fica com ✓.</li>
+<li>A lista de categorias já vem filtrada: entradas de dinheiro mostram só receitas, saídas mostram só despesas.</li>
+<li>Se nenhuma categoria servir, escolha <b>➕ Criar nova subcategoria…</b> na própria lista.</li>
+<li><b>▸</b> abre o grupo para dar uma categoria diferente a uma linha específica.</li>
+<li><b>Filtrar</b> junta grupos parecidos (ex.: digite “carnivoros” para ver as várias grafias). A opção <i>Aplicar a todos os grupos filtrados</i> categoriza todos de uma vez. Grupos com sentido oposto (entrada × saída) não são alterados.</li>
+<li><span class="btn">↶ Desfazer último</span> volta o último passo. <span class="btn">Atualizar lista</span> tira da tela os grupos já resolvidos.</li>
+<li>Marque “revisar também os categorizados na importação” para conferir as sugestões automáticas.</li>
+<li>O que você escolhe é <b>memorizado</b>: na próxima importação, as mesmas descrições já vêm categorizadas.</li>
+</ul>
+<div class="warn">Até tudo estar categorizado, o <b>saldo da conta fica errado</b>, porque lançamento sem categoria não entra no saldo. Categorize tudo antes de conferir com o banco.</div>
+<div class="tip"><b>Dicas de categoria:</b> Pix entre contas da própria família → categoria de transferência, ou use o botão <span class="btn">Transferência</span> e ignore a linha na importação. Pagamento da fatura do PicPay Card ou de outro cartão → <i>Pagamento de Cartão › Fatura</i>. Lembre que esse tipo não conta como despesa: as compras do cartão precisam estar lançadas no cartão. Se você não lança as compras do cartão uma a uma, use uma categoria de despesa comum para a fatura.</div>
+<div class="warn">OFX: confira os valores na prévia. Se vierem 100 vezes maiores (ex.: 4590 em vez de 45,90), marque “valores em centavos (÷100)”.</div>
+
+<h2 id="fluxo">8. Fluxo</h2>
+<ul>
+<li><b>Resumo</b>: receitas, despesas, saldo e saldo acumulado mês a mês no ano escolhido.</li>
+<li><b>Detalhamento</b>: grupo › tipo › categoria › subcategoria por mês. Clique nas linhas com ▸ para abrir e fechar, ou use <span class="btn">Expandir tudo</span>. Marque “mostrar transferências e faturas” para incluir os lançamentos de sistema.</li>
+<li><b>Cartões: gastos × faturas pagas</b>: as duas colunas <b>devem bater</b> em cada mês. Uma diferença com ⚠ indica fatura não paga no sistema ou item lançado no mês errado.</li>
+<li><b>Metas × realizado</b>: para o mês escolhido, quanto de cada categoria já foi gasto em relação à meta. ⚠ = acima da meta.</li>
+</ul>
+
+<h2 id="pat">9. Patrimônio e Projetos</h2>
+<h3>Patrimônio</h3>
+<ul>
+<li><b>Aplicações / ativos financeiros</b>: investimentos (instituição, renda fixa/variável, ativo, valor). A coluna <b>Prazo do projeto</b> diz para qual objetivo aquele dinheiro está guardado (Reserva, Curto, Médio, Longo, Aposentadoria).</li>
+<li><b>Ativos imobilizados</b>: bens (terreno, carro…) com valor e saldo devedor; o líquido é calculado. Se o bem tem parcelas lançadas no controle, preencha <b>Parcelas no controle</b> com o texto delas (ex.: <i>EcoSport</i>): o saldo devedor passa a ser a soma das parcelas ainda <i>Previstas</i> e cai sozinho a cada parcela paga.</li>
+<li><b>Dívidas</b>: nº de parcelas a pagar × valor da parcela = saldo devedor (automático). Para dívida sem parcelas definidas (ex.: atrasadas/negativadas), deixe as parcelas em 0 e digite o saldo devedor direto. As colunas <b>Valor p/ quitar</b> e <b>Condição da proposta</b> guardam ofertas de acordo (ex.: Serasa Limpa Nome) para comparar — não entram no patrimônio; o total mostra a economia possível. <b>Simular quitação</b>: marque na primeira coluna as dívidas que quer pagar (ou use Marcar/Desmarcar todas) e o quadro acima da tabela mostra quanto disponibilizar à vista (ofertas à vista + 1ª parcela dos acordos parcelados), quanto fica por mês, o total, a dívida original e a economia. A marcação não altera o patrimônio. Ao fechar um acordo, troque o saldo devedor pelo valor do acordo (ou preencha nº de parcelas × valor).</li>
+<li>Edite direto nas células. Os valores são salvos ao sair do campo. Atualize os valores de tempos em tempos (ex.: saldo devedor do carro).</li>
+</ul>
+<h3>Projetos</h3>
+<ul>
+<li>Cadastre objetivos com valor e ano. O prazo é automático: ano atual e o seguinte = <b>Curto</b>; +2 e +3 anos = <b>Médio</b>; +4 ou mais = <b>Longo</b>.</li>
+<li><b>Reserva de emergência</b> = fator (meses) × custo de vida mensal. O custo de vida é a soma das metas de despesa em Configurações.</li>
+<li><b>Aposentadoria</b> = valor alvo que você define.</li>
+<li>A tabela mostra a necessidade, o que já está aplicado (vem da tabela de Aplicações) e o % atingido.</li>
+</ul>
+
+<h2 id="cfg">10. Configurações e Registros</h2>
+<ul>
+<li><b>Bancos e cartões</b>: nome, tipo (Conta ou Cartão) e <b>saldo inicial</b> (o saldo da conta no dia em que você começou a controlar). O <b>saldo atual</b> é calculado e deve bater com o banco. Se a conta tiver lançamentos sem categoria, aparece embaixo quantos são e qual será o saldo depois de categorizar. O botão <b>Conferir</b> pede o saldo real de hoje (o que o app mostra) e acerta o saldo inicial para bater.</li>
+<li><b>Pessoas</b>: renomear aqui atualiza também os lançamentos.</li>
+<li><b>Categorias e metas</b>: edite nomes, grupo, tipo e a <b>meta mensal</b> de cada subcategoria; use o filtro para achar. Excluir uma categoria em uso deixa esses lançamentos sem categoria (há confirmação). As categorias marcadas como “sistema” não podem ser alteradas.</li>
+<li><b>Limpar todos os dados</b>: apaga tudo menos as categorias (é preciso digitar APAGAR). Faça backup antes.</li>
+<li><b>Registros</b>: histórico dos arquivos OFX importados e das faturas pagas. Apagar um registro não altera os lançamentos.</li>
+</ul>
+
+<h2 id="faq">11. Dúvidas frequentes</h2>
+<h3>O saldo da conta não bate com o banco.</h3>
+<p>Verifique, nesta ordem: (1) lançamentos daquela conta <b>sem categoria</b>, que não entram no saldo; (2) itens que já saíram mas estão como <b>Previsto</b>; (3) lançamentos duplicados (filtre pela instituição e ordene por data); (4) o <b>saldo inicial</b> em Configurações.</p>
+<h3>Abri o HTML e os meus dados sumiram.</h3>
+<p>Veja o topo da tela. Se estiver “⚠ automático desligado”, a gravação automática não está rodando: feche o controle e abra pelo <b>Abrir Los Carnivoros.bat</b>. Em outro computador, os dados não vão sozinhos: use o <b>Arquivo de dados</b> (Abrir arquivo existente) ou restaure o último <b>Backup</b>. Versões anteriores ficam em <b>Carnivoros\Dados\backup</b>. No tablet: use Backup › Juntar com o último arquivo trocado.</p>
+<h3>Lancei uma despesa e ela apareceu como receita.</h3>
+<p>Quem define receita ou despesa é a <b>categoria</b>. Edite o lançamento e escolha a categoria correta. O valor fica sempre positivo.</p>
+<h3>Quero mandar uma cópia para alguém ver.</h3>
+<p><span class="btn">Backup</span> › <span class="btn">Baixar cópia HTML com dados</span>. Quem receber abre direto, sem instalar nada. Lembre que o arquivo contém <b>todos os dados financeiros da empresa</b>: envie só para quem deve ver.</p>
+<h3>Errei e quero desfazer.</h3>
+<p>Não existe “desfazer”. Corrija o lançamento manualmente ou restaure o último backup. Por isso vale baixar um backup antes de importações grandes ou exclusões em lote.</p>
+<h3>Funciona sem internet?</h3>
+<p>Sim. No tablet, depois de aberto uma vez pelo endereço (e instalado na tela inicial), abre e lança sem internet. A internet só é usada para baixar versões novas da página. Os dados nunca saem do aparelho.</p>
+
+<p class="muted" style="margin-top:40px;font-size:13px">Arquivos na pasta Carnivoros: <b>Los Carnívoros - Controle Financeiro.html</b> (computador) · <b>Abrir Los Carnivoros.bat</b> · <b>Leia-me.html</b> · <b>Dados</b> (gravação automática e backups) · <b>web</b> (versão para o tablet, publicada no endereço) · <b>_fonte</b> (arquivos para gerar o controle; não precisa abrir) · planilha .xlsm original (referência).</p>
+</div>
+</body>
+</html>
